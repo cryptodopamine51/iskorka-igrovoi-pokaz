@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Дружные перемены · Искорка</title><meta name="iskorka-release" content="9.12.2"><style>#iskorka-winter .rules-trigger {
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Дружные перемены · Искорка</title><meta name="iskorka-release" content="9.12.3"><style>#iskorka-winter .rules-trigger {
   color: #294c3a;
   background: #fff7dd;
   border: 2px solid #bfa877;
@@ -80,6 +80,33 @@
   pointer-events: none;
 }
 #iskorka-winter #iw-settings-map-switch-status { margin: 6px 0; }
+</style><style>
+#iskorka-winter #iw-map .walk-music-controls {
+  position: absolute;
+  inset: 68px var(--map-edge) auto auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#iskorka-winter #iw-map .walk-music-controls > * { pointer-events: auto; }
+#iskorka-winter #iw-walk-music-toggle { width: 44px; min-height: 44px; padding: 0; }
+#iskorka-winter #iw-walk-music-toggle svg { width: 21px; height: 21px; }
+#iskorka-winter #iw-walk-music-toggle[aria-pressed="true"] .music-off { display: none; }
+#iskorka-winter #iw-walk-music-track {
+  background: #122745;
+  color: var(--ice);
+  border: 1px solid #6c88a9;
+  border-radius: 11px;
+  min-height: 44px;
+  padding: 0 7px;
+  font: inherit;
+  font-size: .9rem;
+}
+#iskorka-winter #iw-walk-music-credit { grid-column: 1 / -1; margin: 0; color: var(--ice); }
+#iskorka-winter #iw-walk-music-credit a { color: inherit; }
+@media (max-width: 760px) {
+  #iskorka-winter #iw-map .walk-music-controls { inset-block-start: 124px; }
+}
 </style></head><body><style>html{background:#eaf1ea}body{margin:0;padding:clamp(8px,1.5vw,24px);max-width:1720px;margin-inline:auto}#iskorka-winter{--atlas-height:calc(100dvh - 32px)}#iskorka-winter .quest-choice[aria-pressed="true"]{background:#d8ecd3;border-color:#4d8058}#iw-continue:disabled{opacity:.55}#iw-demo-controls .walk-back{justify-self:start;color:#305a48;font-weight:700}#iw-demo-controls .demo-heading{display:grid;gap:2px}</style><style>
 @font-face{font-family:Iskorka;src:url('assets/fcc9c00a9ad6e78673fa.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Iskorka;src:url('assets/a3302bd8424e6a37704e.ttf') format('truetype');font-weight:700;font-display:swap}
@@ -2337,7 +2364,11 @@ html:has(#iskorka-winter .veil:not([hidden])) { overflow: hidden; }
    <button data-preset="first">День 1</button><button data-preset="fifth">У переправы</button><button data-preset="compass">У компаса</button><button data-preset="bridge">У мостика</button><button data-preset="cave">У Лосёнка</button><button data-preset="fork">У развилки</button><button data-preset="camp">У лагеря</button><button data-preset="hill">У горки</button><button data-preset="crystal">У кристалла</button><button data-preset="finale">У Маяка</button>
   </div>
   <div class="demo-time" aria-label="Перейти к следующей дате"><button id="iw-nextday">Следующий учебный день</button><button id="iw-skipdays">+3 учебных дня</button></div>
-  <p class="demo-status" id="iw-demo-status" aria-live="polite"></p></div>
+  <p class="demo-status" id="iw-demo-status" aria-live="polite"></p><p id="iw-walk-music-credit">
+  <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100516">Frost Waltz</a>,
+  <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200093">Enchanted Valley</a> — Kevin MacLeod (Incompetech),
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Громкость записей снижена.
+</p></div>
  </details>
  <div class="game">
   <section class="scene home" id="iw-home" aria-label="Зимняя поляна Искорки">
@@ -2450,6 +2481,21 @@ html:has(#iskorka-winter .veil:not([hidden])) { overflow: hidden; }
 </svg>
    </div>
    <div class="map-controls">
+<div class="walk-music-controls" role="group" aria-label="Музыка прогулки">
+  <button type="button" class="game-button round" id="iw-walk-music-toggle"
+    aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+      <path class="music-off" d="m3 3 18 18"/>
+    </svg>
+  </button>
+  <select id="iw-walk-music-track" aria-label="Мелодия прогулки">
+    <option value="frost-waltz">Frost Waltz</option>
+    <option value="enchanted-valley">Enchanted Valley</option>
+  </select>
+</div>
+<audio id="iw-walk-music" preload="none" loop hidden></audio>
    <div class="zoom-tools" aria-label="Масштаб карты"><button class="game-button round" data-zoom="1.25" aria-label="Приблизить карту"><i data-lucide="plus" aria-hidden="true"></i></button><button class="game-button round" data-zoom="0.8" aria-label="Отдалить карту"><i data-lucide="minus" aria-hidden="true"></i></button></div>
    <div class="mode-tools" aria-label="Режим камеры"><button class="game-button" data-mode="overview">Весь путь</button><button class="game-button" data-mode="follow">За Искоркой</button><label class="map-selector"><span aria-hidden="true">Вид карты</span><select id="iw-map-variant" aria-label="Вид карты"><option value="ridge">Звёздный перевал</option><option value="forest">Сияние над елями</option><option value="valley">Лунная долина</option></select></label></div>
    </div>
@@ -3086,6 +3132,53 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
  const customerDemo=root.hasAttribute('data-customer-demo');
  const inDemo=()=>customerDemo||!!classBeforeExample;
  if(customerDemo)s.clock='demo';
+ const musicTracks = {"frost-waltz": "./assets/frost-waltz.mp3", "enchanted-valley": "./assets/enchanted-valley.mp3"};
+
+ const walkMusic = $('#iw-walk-music');
+ const musicToggle = $('#iw-walk-music-toggle');
+ const musicSelect = $('#iw-walk-music-track');
+ const linkedTrack = new URLSearchParams(location.search).get('music');
+ const musicPreview = Object.hasOwn(musicTracks, linkedTrack);
+ if (musicPreview) {
+  musicSelect.value = linkedTrack;
+  s.introSeen = true;
+  C.rate(s, 0, 5);
+  C.commit(s);
+  s.page = 'home';
+ }
+ let musicEnabled = true;
+
+ function updateMusicButton() {
+  const playing = !walkMusic.paused;
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.title = playing ? 'Выключить музыку' : 'Включить музыку';
+ }
+
+ function playWalkMusic() {
+  if (!musicEnabled || document.hidden) return;
+  const source = musicTracks[musicSelect.value];
+  if (walkMusic.getAttribute('src') !== source) walkMusic.src = source;
+  if (walkMusic.paused) walkMusic.play().catch(updateMusicButton);
+ }
+
+ musicToggle.addEventListener('click', () => {
+  musicEnabled = walkMusic.paused;
+  if (musicEnabled) playWalkMusic();
+  else walkMusic.pause();
+ });
+ musicSelect.addEventListener('change', () => {
+  musicEnabled = true;
+  playWalkMusic();
+ });
+ walkMusic.addEventListener('playing', updateMusicButton);
+ walkMusic.addEventListener('pause', updateMusicButton);
+ walkMusic.addEventListener('error', updateMusicButton);
+ document.addEventListener('visibilitychange', () => {
+  if (document.hidden) walkMusic.pause();
+  else if (s.page === 'map') playWalkMusic();
+ });
+ window.addEventListener('pagehide', () => walkMusic.pause());
+
  const ownRevisions=new Set();
  const map=()=>C.MAPS[s.mapVariant],point=n=>C.point(n,s.mapVariant);
  let camera={x:point(C.START).x,y:point(C.START).y,w:780},desired={...camera},view={x:0,y:0,w:1024,h:690},pointers=new Map(),drag=null,pinch=null,lastDrawKey='',lastLayoutKey='';
@@ -3113,7 +3206,7 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
  function closeActive(){if(modal==='reward'){if($('#iw-reward').dataset.replay)returnBag();else home();}else closeModal();}
  function date(i){return C.dateFor(s,s.pendingDays[i]);}
  function storageStatus(text,state='ok'){$('#iw-storage-status').textContent=text;$('#iw-storage-status').dataset.state=state;}
- const demoKey='iskorka-friendly-recess-v90';
+ const demoKey=musicPreview?'iskorka-music-preview-'+linkedTrack:'iskorka-friendly-recess-v90';
  function save(){if(customerDemo){
    try{sessionStorage.setItem(demoKey,JSON.stringify(s));storageStatus('Демо сохранено в этой вкладке');}
    catch{storageStatus('Демо до закрытия страницы');}
@@ -3138,7 +3231,7 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
   $('#iw-demo-calendar').textContent=C.dateFor(s);
   const go=$('#iw-home-go'),ongoing=s.position<s.target||s.pending;
   go.hidden=s.credited&&!ongoing;
-  go.innerHTML=icon(s.credited?'play':'star')+'<span>'+(s.credited?'Продолжить путь':'Звёзды за день')+'</span>';
+  go.innerHTML=icon(s.credited?'play':'star')+'<span>'+(s.credited?(musicPreview && s.position===0?'Начать прогулку':'Продолжить путь'):'Звёзды за день')+'</span>';
   const last=C.EVENTS.filter(e=>s.seen.includes(e.id)).at(-1);$('#iw-home-status').textContent=finished?'Маяк снова светит':last?last.name:'Впереди целая история';
   $('#iw-home-title').textContent=finished?'Мы зажгли Маяк!':s.position>=90?'До Маяка совсем близко':s.position>=60?'Дорога к горе':'Маяк звёзд';
   $('#iw-home-subtitle').textContent=finished?'Свет снова помогает лесным друзьям':'Вернём зимнему лесу свет';
@@ -3354,12 +3447,13 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
   const go=$('#iw-map-go');go.innerHTML=icon(glyph)+'<span>'+name+'</span>';go.disabled=ferryRideStart!==null||bridgeStart!==null;icons();
  }
  function render(){
+  if (s.page !== 'map') walkMusic.pause();
   $('#iw-home').hidden=s.page!=='home';$('#iw-map').hidden=s.page!=='map';renderHome();renderMapUI();
   renderModal();if(modal==='bag')renderBag();if(modal==='grades')renderRatings();if(modal==='history')renderHistory();icons();draw(1);
  }
  function transition(to){cancelTransition();const token=transitionToken,cover=$('#iw-transition');if(reduce){to();return;}void cover.offsetWidth;cover.classList.add('active');transitionTimer=setTimeout(()=>{if(token===transitionToken)to();},330);coverTimer=setTimeout(()=>{if(token===transitionToken)cover.classList.remove('active');},850);}
  function home(){cancelMapSwitch();cancelTransition();clearTimeout(momentTimer);bridgeStart=null;C.pause(s);modal=null;s.page='home';render();$('.home-reading').scrollTop=0;focusControl($('#iw-home-go').hidden?'#iw-show-forest':'#iw-home-go');save();}
- function travel(){cancelMapSwitch();modal=null;s.page='map';s.mode='follow';const p=point(s.position);desired={x:p.x,y:p.y-45,w:followWidth()};transition(()=>{render();if(s.pending){modal='reward';renderReward();renderModal();focusControl('#iw-continue');}else if(s.position<s.target&&!document.hidden){C.resume(s);renderMapUI();focusControl('#iw-map-go');}save();});}
+ function travel(){cancelMapSwitch();modal=null;s.page='map';playWalkMusic();s.mode='follow';const p=point(s.position);desired={x:p.x,y:p.y-45,w:followWidth()};transition(()=>{render();if(s.pending){modal='reward';renderReward();renderModal();focusControl('#iw-continue');}else if(s.position<s.target&&!document.hidden){C.resume(s);renderMapUI();focusControl('#iw-map-go');}save();});}
  function svgEl(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;}
  const nodeEls=[],bridgeMarks=[];
  let sceneryBounds,lastFogDraw;
@@ -3732,6 +3826,7 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
   if(b.dataset.action==='home'){home();return;}
   if(b.dataset.action==='show-forest'){
    cancelMapSwitch();C.pause(s);
+   playWalkMusic();
    transition(()=>{
     modal=null;s.page='map';s.mode='overview';
     desired=fullCamera();camera={...desired};
@@ -3744,7 +3839,7 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
   if(b.id==='iw-home-go'){s.credited?travel():openModal('grades');return;}
   if(b.id==='iw-launch'){if(C.commit(s)){modal=null;say('Начислено: '+stars(s.award));if(C.finished(s)||s.position>=s.target&&!s.pending){home();notice(s.award?'Спасибо! Ещё '+stars(s.award)+' в нашей истории':'Итог сохранён. Дни без занятий не добавили звёзд.');}else{save();travel();}}return;}
   if(b.id==='iw-continue'){if(e.detail<2)continueEvent();return;}
-  if(b.id==='iw-map-go'){const action=C.mapAction(s);if(action==='event'){modal='reward';renderReward();renderModal();focusControl('#iw-continue');}else if(action==='rate'){home();openModal('grades');}else if(action==='pause'){C.pause(s);renderMapUI();save();}else if(action==='home')home();else{C.resume(s);renderMapUI();save();}return;}
+  if(b.id==='iw-map-go'){const action=C.mapAction(s);if(action==='event'){modal='reward';renderReward();renderModal();focusControl('#iw-continue');}else if(action==='rate'){home();openModal('grades');}else if(action==='pause'){C.pause(s);renderMapUI();save();}else if(action==='home')home();else{if(C.resume(s))playWalkMusic();renderMapUI();save();}return;}
   if(b.id==='iw-hello'){clearTimeout(speechTimer);$('#iw-speech').hidden=false;b.classList.remove('hello');void b.offsetWidth;b.classList.add('hello');speechTimer=setTimeout(()=>$('#iw-speech').hidden=true,4500);return;}
   if(b.id==='iw-end-demo'&&classBeforeExample){const previous=classBeforeExample;classBeforeExample=null;installState(previous);notice('Открыта история класса');return;}
   if(b.dataset.preset){
