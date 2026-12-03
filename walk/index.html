@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Дружные перемены · Искорка</title><meta name="iskorka-release" content="9.12.3"><style>#iskorka-winter .rules-trigger {
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Дружные перемены · Искорка</title><meta name="iskorka-release" content="9.12.4"><style>#iskorka-winter .rules-trigger {
   color: #294c3a;
   background: #fff7dd;
   border: 2px solid #bfa877;
@@ -80,32 +80,100 @@
   pointer-events: none;
 }
 #iskorka-winter #iw-settings-map-switch-status { margin: 6px 0; }
-</style><style>
-#iskorka-winter #iw-map .walk-music-controls {
+</style><style>#iw-music-controls {
+  position: relative;
+  z-index: 8;
+  flex: none;
+  color: #e8f3ff;
+  font: inherit;
+}
+
+#iw-music-controls > summary {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #6c88a9;
+  border-radius: 12px;
+  background: #122745;
+  color: inherit;
+  list-style: none;
+  cursor: pointer;
+}
+
+#iw-music-controls > summary::-webkit-details-marker { display: none; }
+#iw-music-controls > summary svg { width: 21px; height: 21px; }
+#iw-music-controls[data-playing="true"] .music-off { display: none; }
+#iw-music-controls :is(summary, button, select, input):focus-visible {
+  outline: 2px solid #ffdf91;
+  outline-offset: 3px;
+}
+
+#iw-music-panel {
   position: absolute;
-  inset: 68px var(--map-edge) auto auto;
+  inset: calc(100% + 6px) 0 auto auto;
+  box-sizing: border-box;
+  width: min(226px, calc(100vw - 32px));
+  padding: 12px;
+  border: 1px solid #6c88a9;
+  border-radius: 12px;
+  background: #101f36;
+  color: #e8f3ff;
+  box-shadow: 0 6px 20px #050d20a0;
+  display: grid;
+  gap: 8px;
+  font-size: .95rem;
+}
+
+#iw-music-panel :is(button, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid #6c88a9;
+  border-radius: 8px;
+  background: #1c3656;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#iw-music-panel .music-volume-heading { display: flex; justify-content: space-between; gap: 12px; }
+#iw-music-panel input[type="range"] { width: 100%; margin: 0; accent-color: #f5ca75; cursor: pointer; }
+#iskorka-winter #iw-home .night-score:has(> #iw-music-controls) {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: clamp(5px, 1vw, 10px);
 }
-#iskorka-winter #iw-map .walk-music-controls > * { pointer-events: auto; }
-#iskorka-winter #iw-walk-music-toggle { width: 44px; min-height: 44px; padding: 0; }
-#iskorka-winter #iw-walk-music-toggle svg { width: 21px; height: 21px; }
-#iskorka-winter #iw-walk-music-toggle[aria-pressed="true"] .music-off { display: none; }
-#iskorka-winter #iw-walk-music-track {
-  background: #122745;
-  color: var(--ice);
-  border: 1px solid #6c88a9;
-  border-radius: 11px;
-  min-height: 44px;
-  padding: 0 7px;
-  font: inherit;
-  font-size: .9rem;
+
+#iskorka-winter #iw-map #iw-music-controls {
+  position: absolute;
+  inset: 68px var(--map-edge) auto auto;
+  pointer-events: auto;
 }
+
+#iskorka-winter .paper > #iw-music-controls {
+  position: absolute;
+  inset: 10px 62px auto auto;
+}
+
+#iskorka-winter .paper:has(> #iw-music-controls) > :is(h2, h3) { padding-inline-end: 98px; }
+#iskorka-winter #iw-reward .paper > #iw-music-controls { z-index: 6; }
+
+#walk-rule-book header > #iw-music-controls { margin-inline-start: auto; }
+#walk-rule-book #iw-music-panel { inset-inline-end: -38px; }
+
 #iskorka-winter #iw-walk-music-credit { grid-column: 1 / -1; margin: 0; color: var(--ice); }
 #iskorka-winter #iw-walk-music-credit a { color: inherit; }
+
 @media (max-width: 760px) {
-  #iskorka-winter #iw-map .walk-music-controls { inset-block-start: 124px; }
+  #iskorka-winter #iw-map #iw-music-controls { inset-block-start: 124px; }
+}
+
+@media (max-width: 420px) {
+  #iskorka-winter .paper #iw-music-panel { inset-inline-end: -44px; }
 }
 </style></head><body><style>html{background:#eaf1ea}body{margin:0;padding:clamp(8px,1.5vw,24px);max-width:1720px;margin-inline:auto}#iskorka-winter{--atlas-height:calc(100dvh - 32px)}#iskorka-winter .quest-choice[aria-pressed="true"]{background:#d8ecd3;border-color:#4d8058}#iw-continue:disabled{opacity:.55}#iw-demo-controls .walk-back{justify-self:start;color:#305a48;font-weight:700}#iw-demo-controls .demo-heading{display:grid;gap:2px}</style><style>
 @font-face{font-family:Iskorka;src:url('assets/fcc9c00a9ad6e78673fa.ttf') format('truetype');font-weight:400;font-display:swap}
@@ -2371,6 +2439,30 @@ html:has(#iskorka-winter .veil:not([hidden])) { overflow: hidden; }
 </p></div>
  </details>
  <div class="game">
+<audio id="iw-music-audio" preload="none" loop hidden></audio>
+<details id="iw-music-controls" data-playing="false">
+  <summary aria-label="Музыка" title="Музыка">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+      <path class="music-off" d="m3 3 18 18"/>
+    </svg>
+  </summary>
+  <div id="iw-music-panel">
+    <button type="button" id="iw-music-toggle">Включить музыку</button>
+    <div class="music-volume-heading">
+      <label for="iw-music-volume">Громкость</label>
+      <output id="iw-music-volume-label" for="iw-music-volume">40%</output>
+    </div>
+    <input id="iw-music-volume" type="range" min="0" max="100" value="40">
+    <label for="iw-music-track">Мелодия</label>
+    <select id="iw-music-track">
+      <option value="frost-waltz">Frost Waltz</option>
+      <option value="enchanted-valley">Enchanted Valley</option>
+    </select>
+  </div>
+</details>
+
   <section class="scene home" id="iw-home" aria-label="Зимняя поляна Искорки">
    <div class="home-reading"><div class="night-hero"><header class="home-header"><h1><span>Дружные</span> <span>перемены</span></h1><div class="team-day"><strong class="group">2 «Б»</strong><span id="iw-day">День 1</span></div><div class="night-score"><button class="star-total" data-action="history" aria-label="Посмотреть звёзды по дням"><i data-lucide="star" aria-hidden="true"></i><span id="iw-stars">0</span><small>Всего звёзд</small></button></div></header><section class="home-rules" aria-labelledby="home-rules-title"><div class="home-section-heading"><h2 id="home-rules-title">Созвездия правил</h2><button type="button" class="rules-trigger" data-night-rule="" aria-haspopup="dialog" aria-controls="walk-rule-book" aria-label="Все правила">Все правила</button></div><ul class="constellation-shortcuts"><li><button type="button" class="rules-trigger" data-night-rule="rule-care" aria-haspopup="dialog" aria-controls="walk-rule-book" aria-label="Не дерёмся и не обижаем друг друга"><svg class="constellation-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 34 12 23C8 19 9 13 14 11c4-2 8 0 10 4 2-4 6-6 10-4 5 2 6 8 2 12L24 34Z"/><circle cx="14" cy="11" r="1.9"/><circle cx="24" cy="34" r="1.9"/><circle cx="34" cy="11" r="1.9"/></svg><span>Не дерёмся и не обижаем друг друга</span></button></li><li><button type="button" class="rules-trigger" data-night-rule="rule-quiet" aria-haspopup="dialog" aria-controls="walk-rule-book" aria-label="Не носимся и не кричим"><svg class="constellation-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36l9-7-3-7 7-6 7 4m-11 9 8 3-1 8m-10-18-7 3m13-15 4-3 4 3-4 4Z"/><circle cx="12" cy="36" r="1.9"/><circle cx="28" cy="40" r="1.9"/><circle cx="32" cy="20" r="1.9"/></svg><span>Не носимся и не кричим</span></button></li><li><button type="button" class="rules-trigger" data-night-rule="rule-play" aria-haspopup="dialog" aria-controls="walk-rule-book" aria-label="Играем вместе и дружно"><svg class="constellation-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4 11 11 2-9 7 2 11-8-6-8 6 2-11-9-7 11-2Z"/><circle cx="24" cy="6" r="1.9"/><circle cx="39" cy="19" r="1.9"/><circle cx="9" cy="19" r="1.9"/></svg><span>Играем вместе и дружно</span></button></li><li><button type="button" class="rules-trigger" data-night-rule="rule-help" aria-haspopup="dialog" aria-controls="walk-rule-book" aria-label="Помогаем друг другу и не боимся просить помощи"><svg class="constellation-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 26 8-11 9 5 4-4 11 9-9 11H20L8 26Zm9-9 7 6 4 1 2 5 5 3"/><circle cx="8" cy="26" r="1.9"/><circle cx="16" cy="15" r="1.9"/><circle cx="40" cy="25" r="1.9"/><circle cx="31" cy="36" r="1.9"/></svg><span>Помогаем друг другу и не боимся просить помощи</span></button></li><li><button type="button" class="rules-trigger" data-night-rule="rule-ready" aria-haspopup="dialog" aria-controls="walk-rule-book" aria-label="К звонку готовы начать урок"><svg class="constellation-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 29c3-2 4-6 4-9 0-6 3-9 8-9s8 3 8 9c0 3 1 7 4 9H12Zm8 4c2 4 6 4 8 0M24 6v5m-16 3-3-2m35 2 3-2"/><circle cx="24" cy="6" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="43" cy="12" r="1.9"/><circle cx="24" cy="35" r="1.9"/></svg><span>К звонку готовы начать урок</span></button></li></ul></section></div>
    <div class="chapter"><small>Глава 1 · Маяк звёзд</small><h1 id="iw-home-title">Зимняя тропинка</h1><p id="iw-home-subtitle">Вернём зимнему лесу свет</p></div>
@@ -2481,21 +2573,7 @@ html:has(#iskorka-winter .veil:not([hidden])) { overflow: hidden; }
 </svg>
    </div>
    <div class="map-controls">
-<div class="walk-music-controls" role="group" aria-label="Музыка прогулки">
-  <button type="button" class="game-button round" id="iw-walk-music-toggle"
-    aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-      stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-      <path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
-      <path class="music-off" d="m3 3 18 18"/>
-    </svg>
-  </button>
-  <select id="iw-walk-music-track" aria-label="Мелодия прогулки">
-    <option value="frost-waltz">Frost Waltz</option>
-    <option value="enchanted-valley">Enchanted Valley</option>
-  </select>
-</div>
-<audio id="iw-walk-music" preload="none" loop hidden></audio>
+
    <div class="zoom-tools" aria-label="Масштаб карты"><button class="game-button round" data-zoom="1.25" aria-label="Приблизить карту"><i data-lucide="plus" aria-hidden="true"></i></button><button class="game-button round" data-zoom="0.8" aria-label="Отдалить карту"><i data-lucide="minus" aria-hidden="true"></i></button></div>
    <div class="mode-tools" aria-label="Режим камеры"><button class="game-button" data-mode="overview">Весь путь</button><button class="game-button" data-mode="follow">За Искоркой</button><label class="map-selector"><span aria-hidden="true">Вид карты</span><select id="iw-map-variant" aria-label="Вид карты"><option value="ridge">Звёздный перевал</option><option value="forest">Сияние над елями</option><option value="valley">Лунная долина</option></select></label></div>
    </div>
@@ -3102,6 +3180,141 @@ Object.assign(globalThis.IskorkaSceneImages, {"shovelBlocked": "./assets/v911-sh
 globalThis.IskorkaSceneImages.crystalToLighthouse = "./assets/story/v912-crystal-after.webp";
 globalThis.IskorkaNightArt.goalLit = globalThis.IskorkaSceneImages.lighthouseFinale;
 Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruce.webp", "thermos-hare": "./assets/v99-thermos-hare.webp", "camp-hare": "./assets/v99-camp-hare.webp", "camp-before": "./assets/v99-camp-before.webp"}, {coil:globalThis.IskorkaNightArt.findings.rope});
+</script><script>globalThis.IskorkaSoundtrack = function ({root, tracks, linkedTrack}) {
+  const audio = root.querySelector('#iw-music-audio');
+  const controls = root.querySelector('#iw-music-controls');
+  const summary = controls.querySelector('summary');
+  const toggle = controls.querySelector('#iw-music-toggle');
+  const slider = controls.querySelector('#iw-music-volume');
+  const volumeLabel = controls.querySelector('#iw-music-volume-label');
+  const track = controls.querySelector('#iw-music-track');
+  const rules = document.getElementById('walk-rule-book');
+  const settingsKey = 'iskorka-background-music';
+
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(settingsKey)); } catch {}
+  let enabled = saved?.enabled !== false;
+  if (Number.isInteger(saved?.volume) && saved.volume >= 0 && saved.volume <= 100) {
+    slider.value = saved.volume;
+  }
+  if (Object.hasOwn(tracks, linkedTrack)) track.value = linkedTrack;
+
+  let audioContext;
+  let gain;
+  let volumeConnected = false;
+  let sceneHost;
+  let bookHeader;
+
+  function rememberSettings() {
+    try { localStorage.setItem(settingsKey, JSON.stringify({enabled, volume: slider.valueAsNumber})); } catch {}
+  }
+
+  function updateVolume() {
+    const volume = slider.valueAsNumber / 100;
+    volumeLabel.value = `${slider.value}%`;
+    if (gain) gain.gain.setTargetAtTime(volume, audioContext.currentTime, 0.02);
+    else audio.volume = volume;
+  }
+
+  function isPlaying() {
+    return enabled && !audio.paused && (!audioContext || audioContext.state === 'running');
+  }
+
+  function updatePlayback() {
+    const playing = isPlaying();
+    controls.dataset.playing = String(playing);
+    toggle.textContent = playing ? 'Выключить музыку' : 'Включить музыку';
+  }
+
+  function connectVolume() {
+    const AudioContext = globalThis.AudioContext || globalThis.webkitAudioContext;
+    if (volumeConnected || !AudioContext) return;
+    volumeConnected = true;
+    try {
+      audioContext = new AudioContext();
+      gain = audioContext.createGain();
+      gain.gain.value = slider.valueAsNumber / 100;
+      audioContext.createMediaElementSource(audio).connect(gain);
+      gain.connect(audioContext.destination);
+      audio.volume = 1;
+      audioContext.addEventListener('statechange', updatePlayback);
+    } catch {
+      audioContext?.close().catch(() => {});
+      audioContext = gain = undefined;
+      updateVolume();
+    }
+  }
+
+  function start(gesture = false) {
+    if (!enabled || document.hidden) return;
+    const source = tracks[track.value];
+    if (audio.getAttribute('src') !== source) audio.src = source;
+    if (gesture) connectVolume();
+    if (audioContext && audioContext.state !== 'running') audioContext.resume().catch(updatePlayback);
+    if (audio.paused) audio.play().catch(updatePlayback);
+  }
+
+  function placeControls() {
+    const host = bookHeader || sceneHost;
+    if (!host || controls.parentElement === host) return;
+    controls.open = false;
+    if (bookHeader) bookHeader.insertBefore(controls, bookHeader.querySelector('[data-close-book]'));
+    else host.append(controls);
+  }
+
+  toggle.addEventListener('click', () => {
+    enabled = !isPlaying();
+    if (enabled) start(true);
+    else audio.pause();
+    rememberSettings();
+    updatePlayback();
+  });
+  slider.addEventListener('input', () => {
+    updateVolume();
+    start(true);
+  });
+  slider.addEventListener('change', rememberSettings);
+  track.addEventListener('change', () => start(true));
+  for (const event of ['playing', 'pause', 'error', 'emptied']) audio.addEventListener(event, updatePlayback);
+
+  document.addEventListener('click', event => {
+    if (!event.isTrusted) return;
+    if (controls.contains(event.target)) {
+      if (summary.contains(event.target) && !controls.open) start(true);
+      return;
+    }
+    controls.open = false;
+    if (root.contains(event.target) || rules.contains(event.target)) start(true);
+  }, true);
+  controls.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && controls.open) {
+      event.preventDefault();
+      event.stopPropagation();
+      controls.open = false;
+      summary.focus();
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) audio.pause();
+    else start();
+  });
+  window.addEventListener('pagehide', () => audio.pause());
+  window.addEventListener('pageshow', event => { if (event.persisted) start(); });
+
+  updateVolume();
+  start();
+
+  return {
+    showInScene(element) {
+      sceneHost = element;
+      placeControls();
+    },
+    showInBook(header) {
+      bookHeader = header;
+      placeControls();
+    },
+  };
+};
 </script><script>(() => {
  'use strict';
  const root=document.getElementById('iskorka-winter'),C=globalThis.IskorkaWinterCore;
@@ -3132,52 +3345,19 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
  const customerDemo=root.hasAttribute('data-customer-demo');
  const inDemo=()=>customerDemo||!!classBeforeExample;
  if(customerDemo)s.clock='demo';
- const musicTracks = {"frost-waltz": "./assets/frost-waltz.mp3", "enchanted-valley": "./assets/enchanted-valley.mp3"};
+ const musicTracks = {"frost-waltz": "./assets/frost-waltz-background.mp3", "enchanted-valley": "./assets/enchanted-valley-background.mp3"};
 
- const walkMusic = $('#iw-walk-music');
- const musicToggle = $('#iw-walk-music-toggle');
- const musicSelect = $('#iw-walk-music-track');
  const linkedTrack = new URLSearchParams(location.search).get('music');
  const musicPreview = Object.hasOwn(musicTracks, linkedTrack);
  if (musicPreview) {
-  musicSelect.value = linkedTrack;
   s.introSeen = true;
   C.rate(s, 0, 5);
   C.commit(s);
   s.page = 'home';
  }
- let musicEnabled = true;
+ const soundtrack = globalThis.IskorkaSoundtrack({root, tracks: musicTracks, linkedTrack});
+ root.iskorkaSoundtrack = soundtrack;
 
- function updateMusicButton() {
-  const playing = !walkMusic.paused;
-  musicToggle.setAttribute('aria-pressed', String(playing));
-  musicToggle.title = playing ? 'Выключить музыку' : 'Включить музыку';
- }
-
- function playWalkMusic() {
-  if (!musicEnabled || document.hidden) return;
-  const source = musicTracks[musicSelect.value];
-  if (walkMusic.getAttribute('src') !== source) walkMusic.src = source;
-  if (walkMusic.paused) walkMusic.play().catch(updateMusicButton);
- }
-
- musicToggle.addEventListener('click', () => {
-  musicEnabled = walkMusic.paused;
-  if (musicEnabled) playWalkMusic();
-  else walkMusic.pause();
- });
- musicSelect.addEventListener('change', () => {
-  musicEnabled = true;
-  playWalkMusic();
- });
- walkMusic.addEventListener('playing', updateMusicButton);
- walkMusic.addEventListener('pause', updateMusicButton);
- walkMusic.addEventListener('error', updateMusicButton);
- document.addEventListener('visibilitychange', () => {
-  if (document.hidden) walkMusic.pause();
-  else if (s.page === 'map') playWalkMusic();
- });
- window.addEventListener('pagehide', () => walkMusic.pause());
 
  const ownRevisions=new Set();
  const map=()=>C.MAPS[s.mapVariant],point=n=>C.point(n,s.mapVariant);
@@ -3220,7 +3400,12 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
  function syncCurrentDay(){if(C.syncDay(s)){cancelTransition();clearTransient();modal=null;render();save();notice('Наступил новый учебный день. Прошлые даты ждут вашего итога.');}}
  function openModal(name,trigger=document.activeElement){if(name==='grades'&&s.credited){travel();return;}cancelTransition();C.pause(s);modal=name;lastFocus=trigger;renderModal();if(name==='grades')renderRatings();if(name==='bag'){memoryPage=0;renderBag();}if(name==='history')renderHistory();renderMapUI();icons();requestAnimationFrame(()=>$('#iw-'+name).querySelector('button:not([disabled])')?.focus({preventScroll:true}));save();}
  function closeModal(){clearTimeout(momentTimer);confirmAction=null;modal=null;renderModal();focusControl(lastFocus);renderHome();renderMapUI();save();}
- function renderModal(){['grades','bag','reward','intro','history','confirm'].forEach(id=>$('#iw-'+id).hidden=modal!==id);$('#iw-home').inert=!!modal;$('#iw-map').inert=!!modal;$('.teacher-tools').inert=!!modal;$('#iw-demo-controls').inert=!!modal;$('.class-rules').inert=!!modal;layoutMap();if(modal)focusModalView();}
+ function renderModal(){['grades','bag','reward','intro','history','confirm'].forEach(id=>$('#iw-'+id).hidden=modal!==id);$('#iw-home').inert=!!modal;$('#iw-map').inert=!!modal;$('.teacher-tools').inert=!!modal;$('#iw-demo-controls').inert=!!modal;$('.class-rules').inert=!!modal;
+  const musicHost = modal ? $('#iw-'+modal+' .paper') :
+   s.page==='map' ? $('#iw-map .map-controls') : $('#iw-home .night-score');
+  soundtrack.showInScene(musicHost);
+  layoutMap();if(modal)focusModalView();
+ }
  function renderHome(){
   $('#iw-next-story').textContent=landmarkCaption();
   $('#iw-end-demo').hidden=!classBeforeExample;
@@ -3447,13 +3632,12 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
   const go=$('#iw-map-go');go.innerHTML=icon(glyph)+'<span>'+name+'</span>';go.disabled=ferryRideStart!==null||bridgeStart!==null;icons();
  }
  function render(){
-  if (s.page !== 'map') walkMusic.pause();
   $('#iw-home').hidden=s.page!=='home';$('#iw-map').hidden=s.page!=='map';renderHome();renderMapUI();
   renderModal();if(modal==='bag')renderBag();if(modal==='grades')renderRatings();if(modal==='history')renderHistory();icons();draw(1);
  }
  function transition(to){cancelTransition();const token=transitionToken,cover=$('#iw-transition');if(reduce){to();return;}void cover.offsetWidth;cover.classList.add('active');transitionTimer=setTimeout(()=>{if(token===transitionToken)to();},330);coverTimer=setTimeout(()=>{if(token===transitionToken)cover.classList.remove('active');},850);}
  function home(){cancelMapSwitch();cancelTransition();clearTimeout(momentTimer);bridgeStart=null;C.pause(s);modal=null;s.page='home';render();$('.home-reading').scrollTop=0;focusControl($('#iw-home-go').hidden?'#iw-show-forest':'#iw-home-go');save();}
- function travel(){cancelMapSwitch();modal=null;s.page='map';playWalkMusic();s.mode='follow';const p=point(s.position);desired={x:p.x,y:p.y-45,w:followWidth()};transition(()=>{render();if(s.pending){modal='reward';renderReward();renderModal();focusControl('#iw-continue');}else if(s.position<s.target&&!document.hidden){C.resume(s);renderMapUI();focusControl('#iw-map-go');}save();});}
+ function travel(){cancelMapSwitch();modal=null;s.page='map';s.mode='follow';const p=point(s.position);desired={x:p.x,y:p.y-45,w:followWidth()};transition(()=>{render();if(s.pending){modal='reward';renderReward();renderModal();focusControl('#iw-continue');}else if(s.position<s.target&&!document.hidden){C.resume(s);renderMapUI();focusControl('#iw-map-go');}save();});}
  function svgEl(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;}
  const nodeEls=[],bridgeMarks=[];
  let sceneryBounds,lastFogDraw;
@@ -3826,7 +4010,6 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
   if(b.dataset.action==='home'){home();return;}
   if(b.dataset.action==='show-forest'){
    cancelMapSwitch();C.pause(s);
-   playWalkMusic();
    transition(()=>{
     modal=null;s.page='map';s.mode='overview';
     desired=fullCamera();camera={...desired};
@@ -3839,7 +4022,7 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
   if(b.id==='iw-home-go'){s.credited?travel():openModal('grades');return;}
   if(b.id==='iw-launch'){if(C.commit(s)){modal=null;say('Начислено: '+stars(s.award));if(C.finished(s)||s.position>=s.target&&!s.pending){home();notice(s.award?'Спасибо! Ещё '+stars(s.award)+' в нашей истории':'Итог сохранён. Дни без занятий не добавили звёзд.');}else{save();travel();}}return;}
   if(b.id==='iw-continue'){if(e.detail<2)continueEvent();return;}
-  if(b.id==='iw-map-go'){const action=C.mapAction(s);if(action==='event'){modal='reward';renderReward();renderModal();focusControl('#iw-continue');}else if(action==='rate'){home();openModal('grades');}else if(action==='pause'){C.pause(s);renderMapUI();save();}else if(action==='home')home();else{if(C.resume(s))playWalkMusic();renderMapUI();save();}return;}
+  if(b.id==='iw-map-go'){const action=C.mapAction(s);if(action==='event'){modal='reward';renderReward();renderModal();focusControl('#iw-continue');}else if(action==='rate'){home();openModal('grades');}else if(action==='pause'){C.pause(s);renderMapUI();save();}else if(action==='home')home();else{C.resume(s);renderMapUI();save();}return;}
   if(b.id==='iw-hello'){clearTimeout(speechTimer);$('#iw-speech').hidden=false;b.classList.remove('hello');void b.offsetWidth;b.classList.add('hello');speechTimer=setTimeout(()=>$('#iw-speech').hidden=true,4500);return;}
   if(b.id==='iw-end-demo'&&classBeforeExample){const previous=classBeforeExample;classBeforeExample=null;installState(previous);notice('Открыта история класса');return;}
   if(b.dataset.preset){
@@ -3861,8 +4044,8 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
 
  });
  root.addEventListener('keydown',e=>{
-  if(modal){if(e.key==='Escape'){e.preventDefault();closeActive();}if(e.key==='Tab'){const all=[...$('#iw-'+modal).querySelectorAll('button:not([disabled]),select,summary,.reward-scroll[tabindex="0"]')].filter(el=>el.getClientRects().length),first=all[0],last=all.at(-1);if(!all.includes(document.activeElement)){e.preventDefault();first?.focus();}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}return;}
-  if(s.page==='map'&&s.mode!=='overview'&&e.target.tagName!=='SELECT'){const deltas={ArrowLeft:[-50,0],ArrowRight:[50,0],ArrowUp:[0,-50],ArrowDown:[0,50]};if(deltas[e.key]){e.preventDefault();C.pause(s);s.mode='manual';desired.x+=deltas[e.key][0];desired.y+=deltas[e.key][1];renderMapUI();save();}}
+  if(modal){if(e.key==='Escape'){e.preventDefault();closeActive();}if(e.key==='Tab'){const all=[...$('#iw-'+modal).querySelectorAll('button:not([disabled]),select,summary,input[type="range"],.reward-scroll[tabindex="0"]')].filter(el=>el.getClientRects().length),first=all[0],last=all.at(-1);if(!all.includes(document.activeElement)){e.preventDefault();first?.focus();}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}return;}
+  if(s.page==='map'&&s.mode!=='overview'&&e.target.tagName!=='SELECT'&&!e.target.closest('#iw-music-controls')){const deltas={ArrowLeft:[-50,0],ArrowRight:[50,0],ArrowUp:[0,-50],ArrowDown:[0,50]};if(deltas[e.key]){e.preventDefault();C.pause(s);s.mode='manual';desired.x+=deltas[e.key][0];desired.y+=deltas[e.key][1];renderMapUI();save();}}
  });
  svg.addEventListener('click',e=>{
   if(modal||s.mode!=='overview')return;
@@ -3930,7 +4113,10 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
 
   function openBook(button) {
     trigger = button;
-    if (!book.open) book.showModal();
+    if (!book.open) {
+      book.showModal();
+      document.getElementById('iskorka-winter').iskorkaSoundtrack.showInBook(book.querySelector('header'));
+    }
     showRule(button?.dataset.nightRule);
   }
 
@@ -3944,7 +4130,10 @@ Object.assign(globalThis.IskorkaStoryWorldAssets, {"spruce": "./assets/v99-spruc
     if (event.target.closest('[data-close-book]')) book.close();
   });
 
-  book.addEventListener('close', () => trigger?.focus({preventScroll: true}));
+  book.addEventListener('close', () => {
+    document.getElementById('iskorka-winter').iskorkaSoundtrack.showInBook(null);
+    trigger?.focus({preventScroll: true});
+  });
   if (location.hash.startsWith('#rules')) openBook(null);
 })();
 </script></body></html>
