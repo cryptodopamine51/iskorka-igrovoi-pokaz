@@ -193,6 +193,17 @@
   font-size: .9rem;
 }
 #iskorka-winter #iw-reward :is(#iw-reward-replay, #iw-reward-replay-status)[hidden] { display: none; }
+@media (max-width: 420px) {
+  #iskorka-winter #iw-reward.arrival .reward-footer:has(#iw-reward-replay:not([hidden])) {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  #iskorka-winter #iw-reward.arrival .reward-footer #iw-reward-replay {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  #iskorka-winter #iw-reward #iw-reward-replay-status { grid-row: 2; }
+}
 </style></head><body><style>html{background:#eaf1ea}body{margin:0;padding:clamp(8px,1.5vw,24px);max-width:1720px;margin-inline:auto}#iskorka-winter{--atlas-height:calc(100dvh - 32px)}#iskorka-winter .quest-choice[aria-pressed="true"]{background:#d8ecd3;border-color:#4d8058}#iw-continue:disabled{opacity:.55}#iw-demo-controls .walk-back{justify-self:start;color:#305a48;font-weight:700}#iw-demo-controls .demo-heading{display:grid;gap:2px}</style><style>
 @font-face{font-family:Iskorka;src:url('assets/fcc9c00a9ad6e78673fa.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Iskorka;src:url('assets/a3302bd8424e6a37704e.ttf') format('truetype');font-weight:700;font-display:swap}
