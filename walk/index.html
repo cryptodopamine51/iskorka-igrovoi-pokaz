@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Дружные перемены · Искорка</title><meta name="iskorka-release" content="9.12.7"><style>#iskorka-winter .rules-trigger {
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Дружные перемены · Искорка</title><meta name="iskorka-release" content="9.12.8"><style>#iskorka-winter .rules-trigger {
   color: #294c3a;
   background: #fff7dd;
   border: 2px solid #bfa877;
@@ -175,6 +175,24 @@
 @media (max-width: 420px) {
   #iskorka-winter .paper #iw-music-panel { inset-inline-end: -44px; }
 }
+</style><style>
+#iskorka-winter #iw-reward.arrival .reward-footer:has(#iw-reward-replay:not([hidden])) {
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+}
+#iskorka-winter #iw-reward.arrival .reward-footer #iw-reward-replay {
+  width: auto;
+  gap: 6px;
+  padding-inline: clamp(7px, 1.3vw, 16px);
+}
+#iskorka-winter #iw-reward-replay svg { flex: none; width: 1em; height: 1em; }
+#iskorka-winter #iw-reward-replay-status {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--ice);
+  font-size: .9rem;
+}
+#iskorka-winter #iw-reward :is(#iw-reward-replay, #iw-reward-replay-status)[hidden] { display: none; }
 </style></head><body><style>html{background:#eaf1ea}body{margin:0;padding:clamp(8px,1.5vw,24px);max-width:1720px;margin-inline:auto}#iskorka-winter{--atlas-height:calc(100dvh - 32px)}#iskorka-winter .quest-choice[aria-pressed="true"]{background:#d8ecd3;border-color:#4d8058}#iw-continue:disabled{opacity:.55}#iw-demo-controls .walk-back{justify-self:start;color:#305a48;font-weight:700}#iw-demo-controls .demo-heading{display:grid;gap:2px}</style><style>
 @font-face{font-family:Iskorka;src:url('assets/fcc9c00a9ad6e78673fa.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Iskorka;src:url('assets/a3302bd8424e6a37704e.ttf') format('truetype');font-weight:700;font-display:swap}
@@ -2595,7 +2613,13 @@ html:has(#iskorka-winter .veil:not([hidden])) { overflow: hidden; }
     <p id="iw-reward-copy"></p>
     <p id="iw-question" class="story-question" hidden></p>
     <p id="iw-together" class="answer-note" hidden></p>
-   </div></div><div class="reward-footer"><button type="button" class="game-button story-back" id="iw-reward-back" disabled><span>Назад</span></button><button class="game-button green" id="iw-continue"><i data-lucide="play" aria-hidden="true"></i><span>Далее</span></button></div></section></div>
+   </div></div><div class="reward-footer"><button type="button" class="game-button story-back" id="iw-reward-back" disabled><span>Назад</span></button>
+    <button type="button" class="game-button story-back" id="iw-reward-replay"
+      aria-label="Повторить реплику" hidden>
+      <i data-lucide="play" aria-hidden="true"></i><span>Повторить</span>
+    </button>
+    <p id="iw-reward-replay-status" role="status" hidden></p>
+<button class="game-button green" id="iw-continue"><i data-lucide="play" aria-hidden="true"></i><span>Далее</span></button></div></section></div>
  </div>
  <div class="sr" id="iw-live" aria-live="polite"></div>
  <details class="teacher-tools"><summary><span>Для учителя</span><small id="iw-storage-status" role="status">Сохраняем…</small></summary>
@@ -3267,8 +3291,8 @@ globalThis.IskorkaNarration = function (clips) {
     setMusicLevel(1);
   }
 
-  function show(nextPhase, delay) {
-    if (phase === nextPhase) return;
+  function show(nextPhase, delay, restart = false) {
+    if (phase === nextPhase && !restart) return;
     stop();
     phase = nextPhase;
     pending = {phase, delay};
@@ -3429,6 +3453,12 @@ globalThis.IskorkaSoundtrack = function ({root, tracks, linkedTrack, effects, na
     stopCues: effects.stop,
     narrate(phase, delay) {
       if (enabled && !document.hidden) narration.show(phase, delay);
+    },
+    replayNarration(phase) {
+      if (!enabled || slider.valueAsNumber === 0 || document.hidden) return false;
+      start(true);
+      narration.show(phase, 0, true);
+      return true;
     },
     stopNarration: narration.stop,
     showInScene(element) {
@@ -3690,6 +3720,9 @@ globalThis.IskorkaSoundtrack = function ({root, tracks, linkedTrack, effects, na
   overlay.dataset.replay=replay||'';
   overlay.dataset.phase=phase;
   overlay.dataset.event=event.id;
+  $('#iw-reward-replay').hidden = event.id !== 'lantern';
+  $('#iw-reward-replay-status').hidden = true;
+  $('#iw-reward-replay-status').textContent = '';
   if (event.id === 'lantern') soundtrack.narrate(phase, overlay.hidden ? .60 : .025);
   else soundtrack.stopNarration();
 
@@ -4142,6 +4175,15 @@ globalThis.IskorkaSoundtrack = function ({root, tracks, linkedTrack, effects, na
    return;
   }
   if(b.dataset.memory){replayResolved=false;continueUnlockAt=0;modal='reward';renderReward(b.dataset.memory);renderModal();icons();focusControl('#iw-continue');return;}
+  if(b.id==='iw-reward-replay'){
+   const card = $('#iw-reward');
+   if (modal !== 'reward' || card.dataset.event !== 'lantern') return;
+   const played = soundtrack.replayNarration(card.dataset.phase);
+   const status = $('#iw-reward-replay-status');
+   status.hidden = played;
+   status.textContent = played ? '' : 'Включите звук и проверьте громкость в меню «Звук».';
+   return;
+  }
   if(b.id==='iw-reward-close'){closeActive();return;}
   if(b.id==='iw-reward-back'){previousEventSlide();return;}
   if(b.id==='iw-intro-back'&&introStep>0){introStep--;renderIntro();if(!introStep)focusControl('#iw-intro-next');return;}
